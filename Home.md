@@ -3,7 +3,11 @@ Csound is a sound and music synthesis system, providing facilities for compositi
 Installation and Building
 =========================
 
-Pre-built binary installers are available for Windows, Mac OSX, and Linux and are available from the files section of this site.  The following entails alternate methods of installing and building Csound.
+Pre-built binary installers are available for Windows, Mac OSX, and Linux and are available from the files section on Sourceforge.  
+
+Build instructions for various platforms included with the Csound repository in the BUILD.md file (available online at: https://github.com/csound/csound/blob/develop/BUILD.md). 
+
+The following information was originally available on the Wiki but included into the BUILD.md file.
 
 * [Building and Installing Csound 6 on Linux with no root access](Build_linux)
 * [Building and Installing Csound 6 on Debian/Ubuntu](Build_Debian_Ubuntu)
