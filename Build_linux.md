@@ -8,13 +8,13 @@ These are generic instructions to build on any Linux system with no root access.
 ---------------------------------
 This creates three directories in your $HOME directory and adds your local lib directory to dynamic library path. Note that this last step needs to be performed every time you open a new terminal, otherwise the installed Csound will not find its dynamic library dependencies. If you add that line to your $HOME/.profile script, it will be run automatically when you start a new terminal.
 
-$ cd
-$ mkdir include
-$ mkdir lib
-$ mkdir bin 
-$ mkdir src
-$ export LD_LIBRARY_PATH=$HOME/lib:$LD_LIBRARY_PATH
-
+$ cd   
+$ mkdir include  
+$ mkdir lib  
+$ mkdir bin  
+$ mkdir src  
+$ export LD_LIBRARY_PATH=$HOME/lib:$LD_LIBRARY_PATH  
+  
 (this last command can be added to your $HOME/.profile file for convenience)
 
 2) get and install libsndfile
@@ -23,22 +23,22 @@ Libsndfile is the only required dependency for a basic Csound build.
 
 Ubuntu users: it appears the libsndfile binaries come as default in your installation, so this step might not be required. However, there is no harm in doing it.
 
-$ cd src
-$ wget http://www.mega-nerd.com/libsndfile/files/libsndfile-1.0.25.tar.gz
-$ tar xf libsndfile-1.0.25.tar.gz
-$ cd libsndfile-1.0.25
-$ ./configure --prefix=$HOME
-$ make install
+$ cd src 
+$ wget http://www.mega-nerd.com/libsndfile/files/libsndfile-1.0.25.tar.gz  
+$ tar xf libsndfile-1.0.25.tar.gz  
+$ cd libsndfile-1.0.25  
+$ ./configure --prefix=$HOME  
+$ make install  
 
 3) get Csound (latest from git)
 ----------------------------------
 The latest Csound sources are kept in the develop branch. For the latest released sources, you do not need to change branches.
 
-$ cd ..
-$ git clone http://git.code.sf.net/p/csound/csound6-git csound-csound6-git
-$ cd csound-csound6-git
-$ git checkout develop
-$ mv Custom.cmake.ex Custom.cmake
+$ cd ..  
+$ git clone https://github.com/csound/csound.git csound6  
+$ cd csound6  
+$ git checkout develop  
+$ mv Custom.cmake.ex Custom.cmake  
 
 4) set the include path for the build
 --------------------------------------------------
@@ -46,16 +46,16 @@ Cmake needs to find your locally-installed headers in $HOME/bin. You can add cus
 
 Open or create the Custom.cmake file in the top level Csound sources directory  and add the following line:
 
-   include_directories("$ENV{HOME}/include")
+   include_directories("$ENV{HOME}/include")  
 
 5) build and install Csound
 ----------------------------
 The recommended method is to create a separate build directory and run cmake there. 
 
-$ mkdir build
-$ cd build
-$ cmake -DCMAKE_INSTALL_PREFIX=$HOME ..
-$ make install
+$ mkdir build  
+$ cd build  
+$ cmake -DCMAKE_INSTALL_PREFIX=$HOME ..  
+$ make install  
 
 
 Notes
@@ -88,15 +88,15 @@ Faust opcodes
 ---------------
 libfaust - use faust2 branch of Faust git sources:
 
-$ git clone git://git.code.sf.net/p/faudiostream/code faust
-$ cd faust
-$ git checkout faust2
+$ git clone git://git.code.sf.net/p/faudiostream/code faust  
+$ cd faust  
+$ git checkout faust2  
 
 NB: libfaust also requires LLVM 3.0, 3.1, 3.2, 3.3 or 3.4 - http://llvm.org/
 LLVM can be built with CMake (as in step 5 above). To build faust, use the following make command
 (replacing LLVM_32 for LLVM_3* depending on the version you are using, if it is not 3.2)
 
-$make LLVM_VERSION=LLVM_32 LLVM_CONFIG=llvm-config LLVM_CLANG=g++ CXX=g++ ARCHFLAGS=-fPIC
+$make LLVM_VERSION=LLVM_32 LLVM_CONFIG=llvm-config LLVM_CLANG=g++ CXX=g++ ARCHFLAGS=-fPIC  
 
 To install it, you should run
 
@@ -104,7 +104,7 @@ $make PREFIX=$HOME
 
 To switch the faust opcodes build on and coerce cmake into finding the faust library use:
 
-cmake -DCMAKE_INSTALL_PREFIX=$HOME -DBUILD_FAUST_OPCODES=1 -DFAUST_LIBRARY=$HOME/lib/faust/libfaust.a ..
+cmake -DCMAKE_INSTALL_PREFIX=$HOME -DBUILD_FAUST_OPCODES=1 -DFAUST_LIBRARY=$HOME/lib/faust/libfaust.a ..  
 
 Portaudio module
 ----------------
