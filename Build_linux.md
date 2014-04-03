@@ -42,7 +42,7 @@ $ mv Custom.cmake.ex Custom.cmake
 
 4) set the include path for the build
 --------------------------------------------------
-Cmake needs to find your locally-installed headers in $HOME/bin. You can add custom commands to Cmake by using a Custom.cmake file, which Cmake will read if it exists.
+Cmake needs to find your locally-installed headers in $HOME/include. You can add custom commands to Cmake by using a Custom.cmake file, which Cmake will read if it exists.
 
 Open or create the Custom.cmake file in the top level Csound sources directory  and add the following line:
 
