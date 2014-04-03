@@ -29,7 +29,7 @@ The following numbered steps are to be done in a terminal for building and insta
 1. cd ~
 2. mkdir csound
 3. cd csound
-4. git clone git://git.code.sf.net/p/csound/csound6-git csound6
+4. git clone https://github.com/csound/csound.git csound6
 5. mkdir cs6make
 6. cd cs6make
 7. cmake ../csound6
