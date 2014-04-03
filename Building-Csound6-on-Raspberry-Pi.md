@@ -13,7 +13,7 @@ deb-src http://mirrordirector.raspbian.org/raspbian/ wheezy main contrib non-fre
 1. cd ~
 2. mkdir csound
 3. cd csound
-4. git clone git://git.code.sf.net/p/csound/csound6-git csound6
+4. git clone https://github.com/csound/csound.git csound6
 5. mkdir cs6make
 6. cd cs6make
 7. cmake ../csound6 -DBUILD_CSOUND_AC=OFF  (this will not build CsoundAC, that gave me errors)
