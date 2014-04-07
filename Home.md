@@ -16,3 +16,13 @@ and frontends:
 
 [CsoundQT on Debian/Ubuntu Linux] (https://github.com/csound/csound/wiki/CsoundQt-with-Csound6-on-Debian-Ubuntu:-a-build-guide)
 [Csoubd~ on OSX] (https://github.com/csound/csound/wiki/Csound~-for-Max-MSP-on-OSX:-a-build-guide)
+
+# Coverity defect scan
+
+![Coverity Status](https://scan.coverity.com/projects/1211/badge.svg)
+
+Csound uses [Coverity](http://www.coverity.com) to do static analysis
+on the csound code. You can view the current status in the [Coverity
+Scan](https://scan.coverity.com/projects/1211/) project page. If you
+would like to see a more detailed report you need to ask for access in
+the developers list.
