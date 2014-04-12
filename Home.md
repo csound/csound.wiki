@@ -15,7 +15,7 @@ In addition to these, here are some specific instructions on some platforms:
 and frontends:
 
 [CsoundQT on Debian/Ubuntu Linux] (https://github.com/csound/csound/wiki/CsoundQt-with-Csound6-on-Debian-Ubuntu:-a-build-guide)
-[Csoubd~ on OSX] (https://github.com/csound/csound/wiki/Csound~-for-Max-MSP-on-OSX:-a-build-guide)
+[Csound~ on OSX] (https://github.com/csound/csound/wiki/Csound~-for-Max-MSP-on-OSX:-a-build-guide)
 
 # Coverity defect scan
 
