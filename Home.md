@@ -19,10 +19,10 @@ and frontends:
 
 # Coverity defect scan
 
-![Coverity Status](https://scan.coverity.com/projects/1211/badge.svg)
+![Coverity Status](https://scan.coverity.com/projects/1822/badge.svg)
 
 Csound uses [Coverity](http://www.coverity.com) to do static analysis
 on the csound code. You can view the current status in the [Coverity
-Scan](https://scan.coverity.com/projects/1211/) project page. If you
+Scan](https://scan.coverity.com/projects/1822/) project page. If you
 would like to see a more detailed report you need to ask for access in
 the developers list.
