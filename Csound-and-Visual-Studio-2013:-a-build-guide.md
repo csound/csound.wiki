@@ -25,16 +25,7 @@ In Visual Studio, open this solution file and build the "ALL_BUILD" project. Thi
 
 This is the list of 3rd party libraries and versions that are known to work.
 
-| Library | Version | Link |
-|---------|---------|------|
-| libsndfile | 1.0.25.0 | [libsndfile](http://www.mega-nerd.com/libsndfile/#Download) |
-| pthreads | 2.9.1 | [pthreads](ftp://sourceware.org/pub/pthreads-win32) |
-| Win SDK | 7.1 (for Win7) | [Windows SDK](http://www.microsoft.com/en-us/download/details.aspxid=8279)|
-| FLTK    | 1.3.2  | [FLTK 1.3.2](http://www.fltk.org/software.php?VERSION=1.3.2&FILE=fltk/1.3.2/fltk-1.3.2-source.tar.gz)|
-| PortAudio | v19 | [PortAudio Downloads](http://www.portaudio.com/download.html) |
-| PortMidi | SVN | [PortMidi Downloads](https://sourceforge.net/p/portmedia/code/HEAD/tree/portmidi/trunk/)|
-| PortSMF | SVN | [PortSMF Downloads](https://sourceforge.net/p/portmedia/code/HEAD/tree/portsmf/trunk/)|
-
+<iframe src="https://docs.google.com/spreadsheets/d/1yPPBK6oJeUKMqdSdBSkjD9gfNCYCjznuGDKKO1PP2kk/pubhtml?widget=true&amp;headers=false"></iframe>
 
 Below is a list of build features for Csound and their current state of functionality.
 (O = Yes, compiling / fully tested)
