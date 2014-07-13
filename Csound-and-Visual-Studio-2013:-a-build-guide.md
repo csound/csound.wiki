@@ -23,9 +23,8 @@ In CMake, you simply need to point the source directory at the local git reposit
 In Visual Studio, open this solution file and build the "ALL_BUILD" project. This will build everything required and you should end up with a working Csound executable. If you build the "INSTALL" project, it will copy the files to the install directory specified earlier.
 
 
-This is the list of 3rd party libraries and versions that are known to work.
-
-<iframe src="https://docs.google.com/spreadsheets/d/1yPPBK6oJeUKMqdSdBSkjD9gfNCYCjznuGDKKO1PP2kk/pubhtml?widget=true&amp;headers=false"></iframe>
+The following link lists the 3rd party libraries and versions that are known to work.
+https://docs.google.com/spreadsheets/d/1yPPBK6oJeUKMqdSdBSkjD9gfNCYCjznuGDKKO1PP2kk/pubhtml
 
 Below is a list of build features for Csound and their current state of functionality.
 (O = Yes, compiling / fully tested)
