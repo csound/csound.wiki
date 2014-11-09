@@ -16,4 +16,4 @@ The following notebook shows how to start icsound and how to communicate with it
 * http://nbviewer.ipython.org/github/mantaraya36/240F-ipython/blob/master/Particle%20Trajectory%20Sonification.ipynb
 
 ##Credits
-icsound was written by Andrés Cabrera and uses work from Jacob Joachim and François Pinot.
+icsound was written by Andrés Cabrera and uses work from Jacob Joaquin and François Pinot.
