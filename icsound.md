@@ -4,6 +4,8 @@ icsound is a python module that wraps the csound engine to simplify interactive 
 
 icsound is included in the main Csound distribution, and should be intalled in your default python directory when you install csound. If it isn't (or you need to install it for a different installation of python), you will need to copy icsound.py from the frontends directory in the csound sources to your python modules directory.
 
+icsound requires pylab (which in turn depends on numpy and matplotlib) to run.
+
 ##Usage
 The following notebook shows how to start icsound and how to communicate with it to send instrument definitions, function tables and realtime events.
 
