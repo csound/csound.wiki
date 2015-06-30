@@ -11,8 +11,8 @@ Build instructions for various platforms included with the Csound repository in 
 
 In addition to these, here are some specific instructions on some platforms:
 
-[Windows with MinGW tools](https://github.com/csound/csound/wiki/Csound-and-Visual-Studio-2013:-a-build-guide)
-[Windows with MS Visual Studio tools](https://github.com/csound/csound/wiki/Csound-on-Windows-(MinGW):-a-build-guide)
+[Windows with MinGW tools](https://github.com/csound/csound/wiki/Csound-on-Windows-(MinGW):-a-build-guide)
+[Windows with MS Visual Studio tools](https://github.com/csound/csound/wiki/Csound-and-Visual-Studio-2013:-a-build-guide)
 
 and frontends:
 
