@@ -11,21 +11,21 @@ Get the CsoundQt sources. You can either
 a) download the latest release from http://sourceforge.net/projects/qutecsound/files/CsoundQt/ or
 
 b) clone the git repository. Install git, and clone anywhere:  
-git clone git://git.code.sf.net/p/qutecsound/code qutecsound-code
+`git clone git://git.code.sf.net/p/qutecsound/code qutecsound-code`
 <br/>
 
 ####Dependencies####
 Download and install the qt5 libraries:  
-sudo apt-get install qt5-qmake  
-sudo apt-get install qt5-default  
+`sudo apt-get install qt5-qmake`  
+`sudo apt-get install qt5-default`  
 You may need other qt5 libraries. (In case you get an error message like "Unknown module(s) in QT: ...", go to your package manager and install libqt5...)
 <br/>
 
 ####Different Build Options####
 You can choose now between three major options:
 
-  A) build without PythonQt and RtMidi
-  B) build with RtMidi
+  A) build without PythonQt and RtMidi  
+  B) build with RtMidi  
   C) build with RtMidi and PythonQt
 
 These options are now described in detail. Some information about paths and variables to set can be found in qcs.pro in the qutecsound-code top directory.
@@ -37,9 +37,9 @@ These options are now described in detail. Some information about paths and vari
 
 This option is something like "CsoundQt-vanilla". Building should be easy and you will get a full working CsoundQt application. But the integrated midi will not work, and you will miss PythonQt integration.
 
-cd /to/the/top/qutecsound/directory  
-qmake qcs.pro   
-make
+`cd /to/the/top/qutecsound/directory`  
+`qmake qcs.pro`   
+`make`
 
 You should now find an executable called CsoundQt-d in the qutecsound/bin folder.
 <br/>
@@ -49,17 +49,17 @@ You should now find an executable called CsoundQt-d in the qutecsound/bin folder
 This option lets you use CsoundQt's build-in Midi modul, and makes it possible to assign incoming midi to widgets. Building should be fairly easy.
 
 Get the RtMidi library from http://www.music.mcgill.ca/~gary/rtmidi and unpack it in the same directory as your qutecsound folder is in. As described in the readme file, build the RtMidi libraries by running   
-./configure  
-make
+`./configure`  
+`make`
 
 from the RtMidi toplevel directory.
 
 Now change to the qutecsound directory and run:  
-qmake qcs.pro CONFIG+=rtmidi  
-make
+`qmake qcs.pro CONFIG+=rtmidi`  
+`make`
 
 If you get an error by qmake about not finding RtMidi.h or similar, add something like this to the qmake command:  
-RTMIDI_DIR=../rtmidi-2.1.0
+`RTMIDI_DIR=../rtmidi-2.1.0`
 <br/>
 
 
