@@ -9,7 +9,7 @@ icsound requires pylab (which in turn depends on numpy and matplotlib) to run.
 ##Usage
 The following notebook shows how to start icsound and how to communicate with it to send instrument definitions, function tables and realtime events.
 
-* http://nbviewer.ipython.org/urls/gist.githubusercontent.com/mantaraya36/8ee9a1b97cee787a5308/raw/e8da9465882faad3a0032e62c80e7bef065c7997/icsound.ipynb
+* https://github.com/csound/csound/blob/develop/frontends/icsound/icsound%20test%20notebook.ipynb
 
 
 ##Example notebooks
