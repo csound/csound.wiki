@@ -59,7 +59,7 @@ Now change to the qutecsound directory and run:
 `make`
 
 If you get an error by qmake about not finding RtMidi.h or similar, add something like this to the qmake command:  
-`RTMIDI_DIR=../rtmidi-2.1.0`
+`RTMIDI_DIR=/path/to/rtmidi-2.1.0`
 <br/>
 
 
@@ -69,14 +69,15 @@ This options installs the full integration of Python in CsoundQt, via the Python
 
 Build the RtMidi library as described in section B.
 
-Get the PythonQt sources from http://pythonqt.sourceforge.net. You need a python-dev package. As my Python version is 2.7, I had to change the line at the top of build/python.prf to 'unix:PYTHON_VERSION=2.7' (instead of 2.6)
+Get the PythonQt sources from http://pythonqt.sourceforge.net. You need a python-dev package. As per instructions provided in the `README` for PythonQt, my Python version is 2.7, we must manually  change the line at the top of `/path/to/pythonqt/build/python.prf` to `unix:PYTHON_VERSION=2.7` (instead of 2.6). For more details on building PythonQt, see: http://pythonqt.sourceforge.net/Building.html
 
+Once `python.prf` is set appropriately:
 
-<font face="Courier" style="font-weight:bold">cd</font> to PythonQtRoot
-<font face="Courier" style="font-weight:bold">qmake
-make all</font>
+`cd /path/to/pythonqt/`
+`qmake`
+`make`
 
-You should find now the PythonQt libs in the PythonQt/lib/ folder. You must add now this folder to the search path of your runtime linker. For instance:
+You should find now the PythonQt libs in the `/path/to/pythonqt/lib/` folder. You must add now this folder to the search path of your runtime linker. For instance:
 <font face="Courier" style="font-weight:bold">cd /etc/ld.so.conf.d/
 sudo nano</font> (or gedit)
 Then simply type or copy the path of your PythonQt/lib folder, e.g. */home/jh/src/PythonQt2.1_Qt4.8/lib/*, and save the file as *pythonqt.conf*. Then run:
