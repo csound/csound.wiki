@@ -71,10 +71,12 @@ Build the RtMidi library as described in section B.
 
 Get the PythonQt sources from http://pythonqt.sourceforge.net. You need a python-dev package. As per instructions provided in the `README` for PythonQt, my Python version is 2.7, we must manually  change the line at the top of `/path/to/pythonqt/build/python.prf` to `unix:PYTHON_VERSION=2.7` (instead of 2.6). For more details on building PythonQt, see: http://pythonqt.sourceforge.net/Building.html
 
-Once `python.prf` is set appropriately:
+Once `python.prf` is set appropriately, run the following commands:
 
 `cd /path/to/pythonqt/`
+
 `qmake`
+
 `make`
 
 You should find now the PythonQt libs in the `/path/to/pythonqt/lib/` folder. You must add now this folder to the search path of your runtime linker. For instance:
