@@ -25,14 +25,14 @@ Lastly compile CsoundQT. Open in your text editor ~/csoundqt-0.9.0-src/PythonQt3
 replace:
 <p># RTMIDI_DIR</p>
 <p># PYTHONQT_SRC_DIR</p>
-with:
+with:<br>
 RTMIDI_DIR += ./rtmidi-2.1.0<br>
 PYTHONQT_SRC_DIR += ./PythonQt3.0
 <br>
 and replace:
 <p># CONFIG+=pythonqt  # To build with PythonQt support</p>
 <p># CONFIG+=rtmidi   # To build with RtMidi support</p>
-with:
+with:<br>
 CONFIG+=rtmidi<br>
 CONFIG+=pythonqt
 <br>
