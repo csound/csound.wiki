@@ -1,3 +1,5 @@
+Disclaimer: PythonQT and RTmidi are NOT neccecary to build run CsoundQT.
+
 Assuming already installed csound version 6.04 or later. In this walktrough I seperate between sudo and user commands by $ (user) and # (super-user/root), never execute as root except indicated by # sign.<br>
 ### 1. Qt4 and Python<br>
 See if you have already qt4 installed by typing in the command: ```$ qmake-qt4``` if the terminal returns ```bash: qmake-qt4: command not found...``` then install qt4 by ```# dnf install qt-creator.x86_64 qt-devel.x86_64```
