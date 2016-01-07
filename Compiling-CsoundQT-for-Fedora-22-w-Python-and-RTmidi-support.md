@@ -26,14 +26,14 @@ replace:
 <p># RTMIDI_DIR</p>
 <p># PYTHONQT_SRC_DIR</p>
 with:
-RTMIDI_DIR += ./rtmidi-2.1.0
+RTMIDI_DIR += ./rtmidi-2.1.0<br>
 PYTHONQT_SRC_DIR += ./PythonQt3.0
 <br>
 and replace:
 <p># CONFIG+=pythonqt  # To build with PythonQt support</p>
 <p># CONFIG+=rtmidi   # To build with RtMidi support</p>
 with:
-CONFIG+=rtmidi
+CONFIG+=rtmidi<br>
 CONFIG+=pythonqt
 <br>
 Finally compile by running ```$ qmake-qt4 qcs.pro``` followed by ```$ make``` (if you get undefined reference error here then do ```$ make clean```, if error free, then continue). Then lastly ```$ make all``. If success, then executeable binary file should have appeared in ~/csoundqt-0.9.0-src/bin **CsoundQt-d-py-cs6** if not executeable by double clicking, then change permissions with chmod.
