@@ -8,10 +8,10 @@ Csound6 must be installed first. See https://github.com/csound/csound/blob/devel
 ####CsoundQt Sources####
 Get the CsoundQt sources. You can either
 
-a) download the latest release from http://sourceforge.net/projects/qutecsound/files/CsoundQt/ or
+a) download the latest release from https://github.com/mantaraya36/CsoundQt  or
 
 b) clone the git repository. Install git, and clone anywhere:  
-`git clone git://git.code.sf.net/p/qutecsound/code qutecsound-code`
+`git clone https://github.com/mantaraya36/CsoundQt qutecsound-code`
 <br/>
 
 ####Dependencies####
