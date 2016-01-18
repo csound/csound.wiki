@@ -7,8 +7,11 @@ See if you have already qt4 installed by typing in the command: ```$ qmake-qt4``
 Make sure that you have Python 2.6 or (more likely) 2.7 installed and it's development package by typing ```# dnf install python-devel-2.7* ``` (either dnf package manager will prompt you that you have this already installed or will install it along with required python packages).
 
 ### 2. Download source files
-1. The CsoundQT (csoundqt-0.9.0-src.tar.gz is the latest version as of this writing)
-http://sourceforge.net/projects/qutecsound/files/CsoundQt/
+1. The CsoundQT
+Get the latest coundQt by downloading the master as zip
+https://github.com/mantaraya36/CsoundQt/archive/master.zip
+or (assuming git installed) open the terminal and go to any directory (this tutorial will use the home (~/) directory)
+```$ git clone https://github.com/mantaraya36/CsoundQt.git```
 
 2. PythonQT (PythonQt3.0.zip is the latest version as of this writing)
 http://sourceforge.net/projects/pythonqt/files/
