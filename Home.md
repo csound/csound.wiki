@@ -11,14 +11,14 @@ Build instructions for various platforms included with the Csound repository in 
 
 In addition to these, here are some specific instructions on some platforms:
 
-[Windows with MinGW tools](https://github.com/csound/csound/wiki/Csound-on-Windows-(MinGW):-a-build-guide)
-[Windows with MS Visual Studio tools](https://github.com/csound/csound/blob/develop/msvc/README.md)
+*[Windows with MinGW tools](https://github.com/csound/csound/wiki/Csound-on-Windows-(MinGW):-a-build-guide)
+*[Windows with MS Visual Studio tools](https://github.com/csound/csound/blob/develop/msvc/README.md)
 
 and frontends:
 
-[CsoundQT on Debian/Ubuntu Linux](https://github.com/csound/csound/wiki/CsoundQt-with-Csound6-on-Debian-Ubuntu:-a-build-guide) 
-[CsoundQT on Fedora w/PythonQT](https://github.com/csound/csound/wiki/Compiling-CsoundQT-for-Fedora-22-w-Python-and-RTmidi-support)
-[Csound~ on OSX](https://github.com/csound/csound/wiki/Csound~-for-Max-MSP-on-OSX:-a-build-guide)
+*[CsoundQT on Debian/Ubuntu Linux](https://github.com/csound/csound/wiki/CsoundQt-with-Csound6-on-Debian-Ubuntu:-a-build-guide) 
+*[CsoundQT on Fedora w/PythonQT](https://github.com/csound/csound/wiki/Compiling-CsoundQT-for-Fedora-22-w-Python-and-RTmidi-support)
+*[Csound~ on OSX](https://github.com/csound/csound/wiki/Csound~-for-Max-MSP-on-OSX:-a-build-guide)
 
 # Coverity defect scan
 
