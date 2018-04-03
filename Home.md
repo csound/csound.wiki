@@ -1,6 +1,6 @@
 Csound is a sound and music synthesis system, providing facilities for composition and performance over a wide range of platforms. It is not restricted to any style of music, and has been used for many years in a variety of genres, including classical, pop, techno, and ambient.
 
-To listen to some music produced with Csound visit: https://soundcloud.com/groups/csound
+To listen to some music produced with Csound visit: https://soundcloud.com/tags/csound
 
 Installation and Building
 =========================
