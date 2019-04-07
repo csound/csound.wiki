@@ -11,7 +11,12 @@ For Csound 7, a new system will alleviate these issues by providing a simple and
 3. **Distribution**: There is no canonical way of distributing Csound opcodes currently. This means creators are forced to build and host the files themselves while clients must download them from different places and install them onto their machine. This creates an unfriendly user experience.
 
 # Proposed System Requirements
-TODO
+This section outlines the requirements for a Csound package manager to fulfill. Csound can have a number of extensions to the system. This includes:
+1. Opcodes (binary data) - allows sharing high performing processing code
+2. User-Defined Opcodes (UDOs) (text/script file) - allows sharing Csound language based processing code
+3. CSD files - allows sharing Orchestra and Score code
+
+Each of these types will need to be managed by the one system ideally. The second two have been handled via the CSPM project (https://github.com/eddyc/cspm). It may be possible to extend this project to allow sharing binary opcodes also. 
 
 # Existing Solutions
 Other music programming languages have similar systems which will be discussed below: 
