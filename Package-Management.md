@@ -12,9 +12,9 @@ For Csound 7, a new system will alleviate these issues by providing a simple and
 
 # Proposed System Requirements
 This section outlines the requirements for a Csound package manager to fulfil. Csound can have a number of extensions to the system. This includes:
-1. Opcodes (binary data) - allows sharing high performing processing code
-2. User-Defined Opcodes (UDOs) (text/script file) - allows sharing Csound language-based processing code
-3. CSD files (text/script file) - allows sharing Orchestra and Score code
+1. **Opcodes (binary data)** - allows sharing high performing processing code
+2. **User-Defined Opcodes (UDOs)** (text/script file) - allows sharing Csound language-based processing code
+3. **CSD files (text/script file)** - allows sharing Orchestra and Score code
 
 Each of these types will need to be managed by one system ideally. The second two have been handled via the CSPM project already (https://github.com/eddyc/cspm). It may be possible to extend this project to allow sharing binary opcodes also. 
 
@@ -25,12 +25,62 @@ Each of these types will need to be managed by one system ideally. The second tw
 2. **Deken for PureData** is a minimal package management system for Pure Data externals. It is a TCL UI application that allows the user to search for packages by name and select an appropriate version for the system. Packages are downloaded via http://puredata.info/ where any registered user can upload an external (what PD calls 3rd party modules). There is no verification by the package manager that the download is from a trusted source. A user is required to manually check the GPG signature to verify. Externals can be PD files or binary data. 
 
 ## Non-music programming package managers
-3. **NPM** is one of the most well-known package managers and is heavily used by many developers. It allows mostly sharing Javascript code modules and can specify dependencies via a config file (package.json). It allows specifying a global or per-project package repository. It uses https://semver.org/ as it's means of versioning packages. This is a three number versioning scheme (1.0.0) that means essentially "<Breaking API change>.<Backwards compatible feature change>.<Backwards compatible big fixes>" or "<Major>.<Minor>.<Patch>". This means that only major changes should break compatibility among modules. This has some added benefits such as allowing ranges of dependency versions in the config file. 
+3. **NPM** is one of the most well-known package managers and is heavily used by many developers. It allows mostly sharing Javascript code modules and can specify dependencies via a config file (package.json). It allows specifying a global or per-project package repository. It uses https://semver.org/ as it's means of versioning packages. This is a three number versioning scheme (1.0.0) that means essentially "\<Breaking API change\>.\<Backwards compatible feature change\>.\<Backwards compatible bug fixes\>" or "\<Major\>.\<Minor\>.\<Patch\>". This means that only major changes should break compatibility among modules. This has some added benefits such as allowing ranges of dependency versions in the config file. 
 
 # Proposed Solution
+The following section outlines the end to end process of storing, submitting, building, hosting and deploying 3rd party items to extend the Csound system. It mostly references opcodes currently as they are more complicated. Source files such as UDOs/CSDs will be addressed later.
+
 ## Source Management
+A number of opcodes will need to be moved out. They are located in the "csound\Opcodes" directory. They are mostly chosen because they have 3rd party dependencies. The list includes:
+1. CHUA
+2. Fluidsynth
+3. WiiMote
+4. P5GLove
+5. Faust
+6. VST4CS
+7. Linear Algebra
+8. Python
+9. Ableton Link
+10. STK
+11. CUDA
+12. OpenCL
+13. HDF5
+14. Websockets
+15. Emugens
+16. Lua
+
+They will be moved to either the official Csound Opcode GIT repository or else an external GIT repository owned by the opcode author. The official repository will contain a registry file that is the master list of opcodes in the packaging system. All opcodes that are hosted within this repository and externally will be referenced here.
+
 ## User Submission Process
+### Opcodes
+A user can submit a new opcode in two ways:
+
+1. Submit a pull request to the official Csound Opcode repository which contains:
+    1. A new folder with the opcode name.
+    2. Valid C source files for the opcode within the folder.
+    3. Acquire any dependencies depending on the platform.
+    3. A CMakeList.txt file to build the source, dependencies and emit a shared library for each platform.
+    4. Provide an opcode manifest file that details:
+        1. Name of opcode
+        2. Description of opcode
+        3. Version of opcode
+        4. Platforms supported
+
+2. Submit a pull request to update the registry file that points to a GIT repository that contains a valid Csound opcode.
+    1. In this scenario, the opcode must be built by the author and they must provide build artifacts in the GitHub releases or by another undetermined mechanism.
+    2. This method puts more onus on the author to have everything configured correctly with only the registry file acting as a bridge.
+
+### UDOs
+TODO
+
+### CSDs
+TODO
+
 ## CI / Build Process
+Any time a pull request is merged into the Csound GIT repository, a build will be kicked off on each CI platform. This includes, currently, Appveyor for Windows and TravisCI for Linux/Mac. This will build the full opcode list. All opcodes should build their dependencies statically so that there is only one output file and no conflict of dependency versions (if any). When the build completes successfully, any new versions of opcodes will be pushed to the binary/package storage service.
+
 ## Package Storage
+TODO
+
 ## Client Side App
 ## Installer
