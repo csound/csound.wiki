@@ -67,7 +67,7 @@ A user can submit a new opcode in two ways:
         4. Platforms supported
 
 2. Submit a pull request to update the registry file that points to a GIT repository that contains a valid Csound opcode.
-    1. In this scenario, the opcode must be built by the author and they must provide build artifacts in the GitHub releases or by another undetermined mechanism.
+    1. In this scenario, the opcode must be built by the author and they must provide build artefacts in the GitHub releases or by another undetermined mechanism.
     2. This method puts more onus on the author to have everything configured correctly with only the registry file acting as a bridge.
 
 ### UDOs
@@ -80,7 +80,26 @@ TODO
 Any time a pull request is merged into the Csound GIT repository, a build will be kicked off on each CI platform. This includes, currently, Appveyor for Windows and TravisCI for Linux/Mac. This will build the full opcode list. All opcodes should build their dependencies statically so that there is only one output file and no conflict of dependency versions (if any). When the build completes successfully, any new versions of opcodes will be pushed to the binary/package storage service.
 
 ## Package Storage
-TODO
+Once the opcodes/packages have been built via the CI, they need to be stored somewhere for any client application to download them from. The client application will have to access a registry file from here also to see the catalogue and deal with any versioning and dependency issues.
+
+There are two available solutions:
+1. **GitHub Releases** - The GitHub repo can host release artefacts. In this scenario, the CI would publish any artefacts using the GitHub API after a successful build. This is slightly awkward as there would be many files and for different platforms without any kind of directory structure. It would, however, mean fewer software services to maintain if it was proven to be good enough.
+
+2. **BinTray** - Is a service that can host files and provide a clean API to access them. This would be the backend for any package manager and can provide a nice directory layout that is easier to reason about. It is another service that needs to be maintained though. Once set up, it may not require much attention going forward, however.
 
 ## Client Side App
+As stated previously, the CSPM application may be adapted to perform these new tasks. Ideally, the application is native to be as responsive as possible. However, that might be too work intensive and a scripting language solution may be adequate. A Node app (like how CSPM is) compiled to a native app via https://github.com/zeit/pkg may be good enough. 
+
+### Interface
+The app must provide at a minimum these commands:
+
+1. **List** - List the current catalogue of opcodes that can be installed. This should be the list of opcodes that are relevant to the current platform or alternatively show all and indicate which are valid for the platform. "Valid" would take into account versioning as well as any other relevant factors.
+
+2. **Init** - Create a template for a new Opcode/CSD/UDO in the current directory. Provide some dummy config and source files for a user to fill in to create new content.
+
+3. **Install** - Install the given package by name. Automatically installs the latest relevant version. Should also give the option to install a particular version. Example syntax could be "packagename@1.0.1".
+
+4. **Remove** - Remove the given package by name. Deletes the package folder from the disk.
+
 ## Installer
+Although not involved in package management directly, the installer is related. The installers responsibility is to get the initial set of files onto the system. This includes the core library of Csound with whatever base opcodes there are and any other miscellaneous files and applications. The installer will also manage the optional installation of Csound Frontends. It should also upgrade these files when new releases are available.
