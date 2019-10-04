@@ -54,9 +54,11 @@ endin`
 
 *  transform p-field numbers into meaningful i-variables:
 
-`iMidiPitch = p4`  
-`iVolumeDb = p5`  
-`aSine poscil ampdb(iVolumeDb), mtof(iMidiPitch)`
+``` csound
+iMidiPitch = p4
+iVolumeDb = p5
+aSine poscil ampdb(iVolumeDb), mtof(iMidiPitch)
+```
 
 instead of
 
@@ -64,11 +66,13 @@ instead of
 
 * Use indentation to make blocks visible:
 
-`instr Trigger`  
-&nbsp;`if ...`  
-&nbsp;&nbsp;`do something ...`  
-&nbsp;`endif`  
-`endin`
+``` csound
+instr Trigger
+ if ...
+  do something ...
+ endif
+endin
+```
 
 
 * Use User-Defined-Opcodes as much as possible.  
