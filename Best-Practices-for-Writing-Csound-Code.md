@@ -5,21 +5,29 @@ Please feel free to edit or add more important topics
 
 * Use meaningful names for the variables, after the small letter of type, use uppercase letter and CamelCase for longer words to make it understandable
 
-`aLeft, aRight pan2 aWhiteNoise, kPanning`
+```Csound
+aLeft, aRight pan2 aWhiteNoise, kPanning`
+```
 
 instead of
 
-`a1, a2 pan2 af13, kdrp`
-
+```Csound
+a1, a2 pan2 af13, kdrp`
+```
 
 * Use uppercase or underscore to make variable names more meaningful:
 
-`gS_files[] directory`  or `gSFiles[] directory`
+```Csound
+gS_files[] directory  
+;; or
+gSFiles[] directory
+```
 
 instead of
 
-`gSfiles[] directory`
-
+```Csound
+gSfiles[] directory
+```
 
 ## Suggested structure of orchestra ( -  definitely a matter of discussion!)
 
@@ -54,7 +62,7 @@ endin`
 
 *  transform p-field numbers into meaningful i-variables:
 
-``` csound
+```Csound
 iMidiPitch = p4
 iVolumeDb = p5
 aSine poscil ampdb(iVolumeDb), mtof(iMidiPitch)
@@ -62,11 +70,13 @@ aSine poscil ampdb(iVolumeDb), mtof(iMidiPitch)
 
 instead of
 
-`aSine poscil ampdb(p5), mtof(p4)`
+```Csound
+aSine poscil ampdb(p5), mtof(p4)
+```
 
 * Use indentation to make blocks visible:
 
-``` csound
+```Csound
 instr Trigger
  if ...
   do something ...
@@ -76,16 +86,28 @@ endin
 
 
 * Use User-Defined-Opcodes as much as possible.  
-Compare  
-        `giBeats loadSample("beats.wav")`  
+
+Compare
+
+```Csound
+giBeats ftgen 0, 0, 0, -1, "beats.wav", 0, 0, 0
+```
+
 to  
-        `giBeats ftgen 0, 0, 0, -1, "beats.wav", 0, 0, 0`  
-(where loadSample is defined as  
-        `opcode loadSample, i, S  
-          S_file xin  
-          iNum ftgen 0, 0, 0, -1, S_file, 0, 0, 0  
-          xout iNum  
-         endop`
+
+```Csound
+giBeats loadSample("beats.wav")
+```
+
+where loadSample is defined as
+
+```Csound
+opcode loadSample, i, S  
+  S_file xin  
+  iNum ftgen 0, 0, 0, -1, S_file, 0, 0, 0  
+  xout iNum  
+endop
+```
 
 etc
 
