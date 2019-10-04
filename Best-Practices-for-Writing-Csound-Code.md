@@ -27,7 +27,7 @@ instead of
 
 in order:
 
-System constants (kr, ksmp etc)
+System constants (kr, ksmps etc)
 
 UDO-s
 
@@ -47,42 +47,40 @@ Instruments
 
 * Use meaningful instrument names rather than numbers. You can add also a number, after the name, separated with comma, if needed
 
-`instr bell, 12`
-...
+`instr bell, 12`  
+...  
 `endin`
 
 
 *  transform p-field numbers into meaningful i-variables:
 
-`iMidiPitch = p4`
-`iVolumeDb = p5`
+`iMidiPitch = p4`  
+`iVolumeDb = p5`  
 `aSine poscil ampdb(iVolumeDb), mtof(iMidiPitch)`
 
         instead of
 
 `aSine poscil ampdb(p5), mtof(p4)`
 
-* use indendation to make blocks visible.  in the springer book, victor suggested to indent the instrument code by one space, and i use it since  then.  also i think spaces are preferable to tabs, because tabs can be 
-different in each editor, but spaces are not (if you use the proper  font). so:
+* Use indentation to make blocks visible:
 
-instr Trigger
-  if ...
-   do something ...
-  endif
+instr Trigger  
+  if ...  
+   do something ...  
+  endif  
 endin
 
 
-* Use user defined opcodes as much as possible (look at steven's code 
-for live csound).
-compare
-        giBeats loadSample("beats.wav")
-to
-        giBeats ftgen 0, 0, 0, -1, "beats.wav", 0, 0, 0
-(where loadSample is defined as
-        opcode loadSample, i, S
-         S_file xin
-         iNum ftgen 0, 0, 0, -1, S_file, 0, 0, 0
-         xout iNum
+* Use User-Defined-Opcodes as much as possible.  
+Compare  
+        giBeats loadSample("beats.wav")  
+to  
+        giBeats ftgen 0, 0, 0, -1, "beats.wav", 0, 0, 0  
+(where loadSample is defined as  
+        opcode loadSample, i, S  
+         S_file xin  
+         iNum ftgen 0, 0, 0, -1, S_file, 0, 0, 0  
+         xout iNum  
         endop
 
 etc
