@@ -6,13 +6,13 @@ Please feel free to edit or add more important topics
 * Use meaningful names for the variables, after the small letter of type, use uppercase letter and CamelCase for longer words to make it understandable
 
 ```Csound
-aLeft, aRight pan2 aWhiteNoise, kPanning`
+aLeft, aRight pan2 aWhiteNoise, kPanning
 ```
 
 instead of
 
 ```Csound
-a1, a2 pan2 af13, kdrp`
+a1, a2 pan2 af13, kdrp
 ```
 
 * Use uppercase or underscore to make variable names more meaningful:
