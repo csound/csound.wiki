@@ -47,9 +47,9 @@ Instruments
 
 * Use meaningful instrument names rather than numbers. You can add also a number, after the name, separated with comma, if needed
 
-`instr bell, 12`  
-...  
-`endin`
+`instr bell, 12  
+ ...  
+endin`
 
 
 *  transform p-field numbers into meaningful i-variables:
@@ -58,30 +58,30 @@ Instruments
 `iVolumeDb = p5`  
 `aSine poscil ampdb(iVolumeDb), mtof(iMidiPitch)`
 
-        instead of
+instead of
 
 `aSine poscil ampdb(p5), mtof(p4)`
 
 * Use indentation to make blocks visible:
 
-instr Trigger  
-  if ...  
-   do something ...  
-  endif  
-endin
+`instr Trigger`  
+&nbsp;`if ...`  
+&nbsp;&nbsp;`do something ...`  
+&nbsp;`endif`  
+`endin`
 
 
 * Use User-Defined-Opcodes as much as possible.  
 Compare  
-        giBeats loadSample("beats.wav")  
+        `giBeats loadSample("beats.wav")`  
 to  
-        giBeats ftgen 0, 0, 0, -1, "beats.wav", 0, 0, 0  
+        `giBeats ftgen 0, 0, 0, -1, "beats.wav", 0, 0, 0`  
 (where loadSample is defined as  
-        opcode loadSample, i, S  
-         S_file xin  
-         iNum ftgen 0, 0, 0, -1, S_file, 0, 0, 0  
-         xout iNum  
-        endop
+        `opcode loadSample, i, S  
+          S_file xin  
+          iNum ftgen 0, 0, 0, -1, S_file, 0, 0, 0  
+          xout iNum  
+         endop`
 
 etc
 
