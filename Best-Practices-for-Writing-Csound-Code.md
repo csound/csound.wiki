@@ -39,7 +39,7 @@ System constants (kr, ksmps etc)
 
 UDO-s
 
-Global varaiables
+Global variables
 
 Channels
 
