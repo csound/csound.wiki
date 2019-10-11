@@ -1,9 +1,6 @@
-Some hints are collected here to promote well-written Csound code.
+Some suggestions are collected here to write readable Csound code and keep up with good coding culture. This might be particulary important for larning Csound.
 
-## Readability
-Writing Csound code has always been diverse. Readable code can be written either in traditional or functional style. Some essentials are common:
-
-### Variables
+### Variable names
 Variables carry a meaning and should mirror this meaning in their names. An uppercase character after the type-specifying leading `i|k|a|f` is usually helpful:
 
 ``` csound
@@ -13,12 +10,22 @@ aLeft, aRight pan2 aNoise, kPan
 //worse
 a1, a2 pan2 asig, ksig
 ```
+
+Some avoid abbreviations at all, whilst others like to use them to avoid very long names:
+``` csound
+//long
+aLeft, aRight pan2 aWhiteNoise, kPanning
+
+//short
+aL, aR pan2 aWtNoise, kPan
+```
+
  
-### Instruments
-Instruments are the main building blocks in Csound code. In the same way as musical instruments are called violin, oud or pipa, a Csound instrument should carry a name which represents the instrument's job:
+### Instrument names
+Instruments are the main building blocks in Csound code. For learning Csound it is usually recommended to use instrument names rather than numbers. The instrument's name should secribe what the instrument does:
 
 ``` csound
-//better
+//more meaningful
 instr TriggerGrains
  ...
 endin
@@ -27,7 +34,7 @@ instr OneGrain
  ...
 endin
 
-//worse
+//abstract
 instr 1
  ...
 endin
@@ -36,6 +43,8 @@ instr 10
  ...
 endin
 ```
+
+(Internally Csound always transforms the name to a number. This number can be retrieved via the `nstrnum` opcode.)
 
 ### Indentation
 Use one or two spaces for indenting blocks (starting with the instrument block itself):
