@@ -1,17 +1,17 @@
-Some suggestions are collected here to write readable Csound code and keep up with good coding culture. This might be particulary important for larning Csound.
+Some suggestions are collected here to write readable Csound code and keep up with good coding culture. This might be particulary important for learning Csound.
 
 ### Variable names
 Variables carry a meaning and should mirror this meaning in their names. An uppercase character after the type-specifying leading `i|k|a|f` is usually helpful:
 
 ``` csound
-//better
+//meaningful
 aLeft, aRight pan2 aNoise, kPan
 
-//worse
+//anonym
 a1, a2 pan2 asig, ksig
 ```
 
-Some avoid abbreviations at all, whilst others like to use them to avoid very long names:
+Some Csound programmers avoid abbreviations at all, whilst others like to use them to avoid very long names:
 ``` csound
 //long
 aLeft, aRight pan2 aWhiteNoise, kPanning
@@ -22,7 +22,7 @@ aL, aR pan2 aWtNoise, kPan
 
  
 ### Instrument names
-Instruments are the main building blocks in Csound code. For learning Csound it is usually recommended to use instrument names rather than numbers. The instrument's name should secribe what the instrument does:
+Instruments are the main building blocks in Csound code. For learning Csound it is usually recommended to use instrument names rather than numbers. The instrument's name should describe what the instrument does:
 
 ``` csound
 //more meaningful
@@ -75,7 +75,7 @@ endin
 The code lines should represent the program flow. For long instruments, use empty lines to separate logical blocks.
 
 ``` csound
-//better
+//clear flow
 instr Transpose
 
  aIn = gaMic
@@ -95,7 +95,7 @@ instr Transpose
 
 endin
 
-//worse
+//unclear
 instr Transpose
  iHopSize = 256
  aIn = gaMic
@@ -115,7 +115,7 @@ endin
 ### User Defined Opcodes
 Writing UDOs is a big opportunity to simplify code. Compare the following two programs:
 ``` csound
-//better: first writing general routines ...
+//first writing general routines (which can be reused in other code) ...
 opcode loadSample, i, S
  Sample xin
   iNum ftgen 0, 0, 0, -1, Sample, 0, 0, 0
@@ -142,13 +142,13 @@ giStart randEl giSeries
 ```
 
 ``` csound
-//worse: all in one (shorter but less readable)
+//all in one (shorter but less readable)
 giBeats ftgen 0, 0, 0, -1, "beats.wav", 0, 0, 0
 giSeries[] fillarray 7, 3, 1, 5, 6
 giStart = giSeries[int(random(0,lenarray(giSeries-0.00001)))]
 ```
 
-## Order of instruments
+### Order of instruments
 If named instruments are used, Csound executes the instruments exactly in the order they are written in the program. Try to group the instruments as good as possible to coincide with this order.
 
 ``` csound
@@ -197,7 +197,7 @@ endin
 
 ```
 
-## Constants
+### Constants
 Each Csound program should start with assigning a value to sr (sample rate), ksmps (number of samples in one control cycle), nchnls (number of channels), 0dbfs (value assigned to zero dB full scale):
 ``` csound
 sr = 44100
@@ -207,7 +207,7 @@ nchnls = 2
 ```
 The sr, ksmps and nchnls will change according to the situation. 0dbfs should always be set to 1. The usage of ksmps is preferable to using kr.
 
-## Globals
+### Globals
 Usually global variables and arrays should be declared on top of your program, after the header and before the first instrument:
 ``` csound
 sr = 44100
@@ -220,13 +220,32 @@ gkTime init 0
 gSFiles[] directory "."
 ```
 
-## Tables
-It is preferred to load function tables with `ftgen` in the orchestra rather than in the score.
-
-## Score
-Score calls should be reduced to the substantial calls. In other words: The score should not be overthrown by single events.
+### Tables
+Loading function tables with `ftgen` in the orchestra usually gives better overview than loading tables in the score section. Choosing meaningful variable names for them, and using these names later in the program, reflects what happens in the program. Compare these two versions:
 ``` csound
-//better
+giSquare ftgen 0, 0, 1024, 10, 1, 1, 1, 1
+giHalfSine ftgen 0, 0, 1024, 9, .5, 1, 0
+
+instr Synthesis
+ aSynth poscil .2, 400, giSquare
+ aOut poscil 1, 1/p3, giHalfSine
+endin
+```
+``` csound
+instr Synthesis
+ aSynth poscil .2, 400, 1
+ aOut poscil 1, 1/p3, 2
+endin
+(and in the score section:)
+f 1 0 1024 10 1 1 1 1
+f 2 0 1024 9 .5 1 0
+```
+
+
+### Score
+Score events can often be reduced to the substantial calls. Compare the following two examples in which the first one encapsulates an acceleration in an instrument, whilst the second one writes one line of code for each event.
+``` csound
+//encapsulated
 <CsoundSynthesizer>
 <CsOptions>
 -o dac
@@ -281,7 +300,7 @@ i "Accel" 0 10
 ```
 
 ``` csound
-//worse
+//many single score events
 <CsoundSynthesizer>
 <CsOptions>
 -o dac
@@ -333,7 +352,7 @@ i "Perc" 10.069 0.080 -19.0
 </CsoundSynthesizer>
 ```
 
-## Traditional vs. functional style
+### Traditional vs. functional style
 Since Csound 6, code can be written not only in the traditional Csound style but also in a style which is well known by many other programming languages:
 ``` csound
 //old style
@@ -361,4 +380,4 @@ instr FM
  out(aCar,aCar)
 endin
 ```
-Both ways can be used to write clean and readable code.
+Both ways can be used to write readable code. A good example for new style coding is [Steven Yi's collection of live coding instruments](https://github.com/kunstmusik/csound-live-code/blob/master/livecode.orc).
