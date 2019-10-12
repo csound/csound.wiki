@@ -1,4 +1,4 @@
-The following are a list of suggestions to help write readable Csound code, and encourage good coding culture. This might be particularly important for anyone learning Csound.
+The following are a list of suggestions to help write readable Csound code, and encourage good coding culture. They are by no means exhaustive, but might be particularly important for anyone learning Csound.
 
 ### Variable names
 Variables carry a meaning. This meaning should be mirrored in their names. An uppercase character after the type-specifying leading `i|k|a|f` can lead to more readable code:
