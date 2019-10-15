@@ -225,7 +225,7 @@ gSFiles[] directory "."
 ```
 
 ### Tables
-Loading function tables with `ftgen` in the orchestra usually makes code more readable than loading tables in the score section. This is because one can choose meaningful variable names for them rather than number. For example, consider the following two version of the same thing:
+Loading function tables with `ftgen` in the orchestra usually makes code more readable than loading tables in the score section. This is because one can choose meaningful variable names for them rather than assigning a number. For example, consider the following two version of the same thing:
 
 ``` csound
 giSquare ftgen 0, 0, 1024, 10, 1, 1, 1, 1
@@ -248,7 +248,7 @@ f 2 0 1024 9 .5 1 0
 
 
 ### Score
-Score events can often be replicated through events triggered in instruments. Compare the following two examples in which the first one encapsulates an acceleration in an instrument, whilst the second one writes one line of code for each event.
+Score events can often be replicated through events triggered in instruments. Compare the following two examples in which the first one encapsulates a sequence of events in an instrument, whilst the second one writes one line of code for each event.
 
 ``` csound
 //encapsulated
@@ -262,45 +262,24 @@ ksmps = 32
 nchnls = 2
 0dbfs = 1
 
-instr Accel
- //input
- iDur = p3
- iVolFirst = -12 ;db
- iVolLast = -18
- iVolMaxDev = 3
- iDurFirst = 1
- iDurLast = 1/10
- iDurRndDev = 1/4
- iDurEvtRel = 1
- iIrreg = 1/7
- //calc
- iDurDiff = iDurLast-iDurFirst
- iVolDiff = iVolLast-iVolFirst
- iStart = 0
- while iStart <= iDur+iDurLast do
-  iDurEvt = iDurFirst + iDurDiff*(iStart/iDur)
-  iVolEvt = iVolFirst + iVolDiff*(iStart/iDur)
-  iRndOff random 0, iDurEvt*iIrreg
-  iDurHere = iDurEvt*iDurEvtRel+rnd31:i(iDurEvt*iDurRndDev,0)
-  iVolHere = iVolEvt+rnd31:i(iVolMaxDev,0)
-  schedule "Perc", iStart+iRndOff, iDurHere, iVolHere
-  prints {{i "Perc" %.3f %.3f %.1f\n}}, iStart+iRndOff, iDurHere, iVolHere
-  iStart += iDurEvt
- od
+instr Sequence
+  iStartTime init 0
+  while iStartTime < 12 do
+      schedule "Synth", iStartTime, 1, 60+iStartTime
+      iStartTime += 1
+  od
 endin
-
-instr Perc
- iPchMidi = 70
- iVolDb = p4
- iType = -6
- aEnv transeg ampdb(iVolDb), p3, iType, 0
- aPerc poscil aEnv, mtof(iPchMidi)
- out aPerc, aPerc
+ 
+instr Synth
+  iMidiKey = p4
+  aEnvelope linen 1, .5, p3, .5
+  aOutput poscil aEnvelope, ftom:i(iMidiKey)
+  out aOutput, aOutput
 endin
 
 </CsInstruments>
 <CsScore>
-i "Accel" 0 10
+i "Sequence" 0 10
 </CsScore>
 </CsoundSynthesizer>
 ```
@@ -317,43 +296,26 @@ ksmps = 32
 nchnls = 2
 0dbfs = 1
 
-instr Perc
- iPchMidi = 70
- iVolDb = p4
- iType = -6
- aEnv transeg ampdb(iVolDb), p3, iType, 0
- aPerc poscil aEnv, mtof(iPchMidi)
- out aPerc, aPerc
+instr Synth
+   aEnvelope linen 1, .5, p3, .5
+   aOutput poscil aEnvelope, p4
+   out aOutput, aOutput
 endin
 
 </CsInstruments>
 <CsScore>
-i "Perc" 0.126 0.971 -13.3
-i "Perc" 1.038 1.131 -10.1
-i "Perc" 2.020 0.796 -14.1
-i "Perc" 2.750 0.650 -12.8
-i "Perc" 3.492 0.853 -14.6
-i "Perc" 4.222 0.546 -11.8
-i "Perc" 4.851 0.678 -17.0
-i "Perc" 5.433 0.506 -14.8
-i "Perc" 5.946 0.428 -14.7
-i "Perc" 6.391 0.462 -14.3
-i "Perc" 6.823 0.364 -18.4
-i "Perc" 7.197 0.369 -16.5
-i "Perc" 7.561 0.270 -16.3
-i "Perc" 7.851 0.271 -17.0
-i "Perc" 8.173 0.212 -15.3
-i "Perc" 8.437 0.218 -15.9
-i "Perc" 8.662 0.214 -18.2
-i "Perc" 8.884 0.244 -20.0
-i "Perc" 9.077 0.177 -17.2
-i "Perc" 9.273 0.176 -20.3
-i "Perc" 9.446 0.126 -15.2
-i "Perc" 9.586 0.106 -18.4
-i "Perc" 9.727 0.098 -20.4
-i "Perc" 9.854 0.100 -17.4
-i "Perc" 9.962 0.084 -20.2
-i "Perc" 10.069 0.080 -19.0
+i"Synth" 0 1 60
+i"Synth" 1 1 61
+i"Synth" 2 1 62
+i"Synth" 3 1 63
+i"Synth" 4 1 64
+i"Synth" 5 1 65
+i"Synth" 6 1 66
+i"Synth" 7 1 67
+i"Synth" 8 1 68
+i"Synth" 9 1 69
+i"Synth" 10 1 70
+i"Synth" 11 1 71
 </CsScore>
 </CsoundSynthesizer>
 ```
