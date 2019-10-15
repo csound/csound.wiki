@@ -64,7 +64,7 @@ endin
 instr TriggerGrains
   kTrigFreq init 50
   kTrig metro kTrigFreq
-    if kTrig == 1 then
+  if kTrig == 1 then
     event "i", "OneGrain", 0, 1/kTrigFreq
     kTrigFreq random 20, 100
   endif
