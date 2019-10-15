@@ -321,7 +321,7 @@ i"Synth" 11 1 71
 ```
 
 ### Traditional vs. functional style
-Since Csound 6, code can be written not only in the traditional Csound style, but also in a style which miht be more familiar to those coming from other programming languages:
+Since Csound 6, code can be written not only in the traditional Csound style, but also in a style which might be more familiar to those coming from other programming languages:
 
 ``` csound
 //old style
