@@ -7,7 +7,7 @@ Installation and Building
 
 Pre-built binary installers are available for Windows, Mac OSX, and Linux and are available from the files section on Sourceforge.  
 
-Build instructions for various platforms included with the Csound repository in the BUILD.md file (available online at: https://github.com/csound/csound/blob/develop/BUILD.md). 
+Build instructions for various platforms included with the Csound repository in the BUILD.md file (available online at: [https://github.com/csound/csound/blob/develop/BUILD.md](https://linkify.me/TBen6qX)). 
 
 In addition to these, here are some specific instructions on some platforms:
 
