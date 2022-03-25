@@ -5,11 +5,12 @@
 3. Do set "adc:system:capture_" as an Input device(-i) and "dac:system:playback_" as an Output device (-o).
 4. Choosse b- as a multiple of 2. -b has to be smaller than -B. For example -b = 256 and -B = 1024  do work well.
 5. Choose ksmps equal to the frames/period size of Jack. So e.g frames of Jack are 512, ksmps of the .csd should be also 512. Jack can be conveniently configured by using a GUI like Qjackctl or Cadence.
-6. One note on the naming of the ports. The output-channels of Csound may be named by desire. So output1 and output2 is as possible as outL or outR.
-7. Note that the connections have to be set in the header section first. The syntax for that is "NnameOfDevice:NameOfPort". On the side of Csound, it is not necessary to state the device, as csound6 is the default. So in practice this translates to something like this:
+6. Note that the connections have to be set in the header section first. The syntax for that is "NnameOfDevice:NameOfPort". On the side of Csound, it is not necessary to state the device, as csound6 is the default. So in practice this translates to something like this:
 
    JackoAudioInConnect 	"source:out.1", "input1"
 
    and
 
    JackoAudioOutConnect	"output1",  "target:in.1"
+
+7. One note on the naming of the ports: The output-channels of Csound may be named by desire. So output1 and output2 is as possible as outL or outR.
