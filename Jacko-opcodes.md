@@ -14,3 +14,4 @@
    JackoAudioOutConnect	"output1",  "target:in.1"
 
 7. One note on the naming of the ports: The output-channels of Csound may be named by desire. So output1 and output2 is as possible as outL or outR.
+8. There must be no active patch in Qjackctl/Cadence. Csound is setting up all audio connections by itself.
